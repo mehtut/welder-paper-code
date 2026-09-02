@@ -1,4 +1,4 @@
-# WELDER
+# Wind speed correction
 
 This repository contains the analysis pipeline used to bias-correct CMIP6 wind speed against HadISD
 station observations, compute climate hazard metrics from CMIP6 output, and generate paper figures.
