@@ -1,0 +1,27 @@
+# Ignore everything by default; only the files explicitly un-ignored below are tracked.
+*
+
+!/.gitignore
+!/README.md
+
+!/convert_station_info.py
+!/HadISD_windspeed_correction.py
+!/HadISD_apply_windspeed_correction.py
+!/fill_mapping_factors.py
+!/fix_zero_mapping_factors.py
+!/WELDER_CMIP6_regrid_tempest.py
+!/WELDER_CMIP6_ensemble_averages.py
+!/WELDER_CMIP6_model_average.py
+!/WELDER_CMIP6_Degree_Days.py
+!/WELDER_CMIP6_Exceedance_Days.py
+!/WELDER_CMIP6_Freeze_Thaw_Cycles.py
+!/WELDER_CMIP6_Mold_Index_Days.py
+!/WELDER_CMIP6_Wind_Exceedance_Days.py
+!/WELDER_CMIP6_Wind_Exceedance_Days_Corrected.py
+!/paper_figure_1_station_map.py
+!/paper_figure_3_4_coverage.py
+!/paper_figure_4_1_mapping_factors.py
+!/paper_figure_4_2_corrected_vs_uncorrected.py
+!/paper_figure_4_3_max_vs_avg.py
+!/paper_figure_future_change_agreement.py
+!/paper_figure_pipeline_flowchart.py
