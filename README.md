@@ -1,9 +1,7 @@
 # WELDER
 
-Code accompanying the WELDER methods paper (Scientific Reports, submission in prep). This
-repository contains the analysis pipeline used to bias-correct CMIP6 wind speed against HadISD
-station observations, compute climate hazard metrics from CMIP6 output, and generate the paper
-figures.
+This repository contains the analysis pipeline used to bias-correct CMIP6 wind speed against HadISD
+station observations, compute climate hazard metrics from CMIP6 output, and generate paper figures.
 
 Scripts communicate via intermediate files on disk (pickle/NetCDF), not Python imports, so they
 must be run in the order below. All scripts were run on NERSC Perlmutter and contain hardcoded
