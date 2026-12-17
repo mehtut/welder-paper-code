@@ -6,6 +6,8 @@
 
 !/convert_station_info.py
 !/HadISD_windspeed_correction.py
+!/HadISD_windspeed_correction_v2.py
+!/HadISD_build_station_cache.py
 !/HadISD_apply_windspeed_correction.py
 !/fill_mapping_factors.py
 !/fix_zero_mapping_factors.py
@@ -18,6 +20,7 @@
 !/WELDER_CMIP6_Mold_Index_Days.py
 !/WELDER_CMIP6_Wind_Exceedance_Days.py
 !/WELDER_CMIP6_Wind_Exceedance_Days_Corrected.py
+!/WELDER_wind_multimodel_mean.py
 !/paper_figure_1_station_map.py
 !/paper_figure_3_4_coverage.py
 !/paper_figure_4_1_mapping_factors.py
@@ -25,3 +28,16 @@
 !/paper_figure_4_3_max_vs_avg.py
 !/paper_figure_future_change_agreement.py
 !/paper_figure_pipeline_flowchart.py
+
+# Revision analyses (Section 4 evaluation and sensitivity)
+!/build_cell_masks.py
+!/compare_mapping_factors.py
+!/WELDER_CMIP6_Wind_Exceedance_Days_DirectWindow.py
+!/HadISD_cv_evaluate.py
+!/HadISD_cv_summarize.py
+!/HadISD_cv_extrap_evaluate.py
+!/HadISD_gapfill_withheld.py
+!/HadISD_sfcwindmax_cv_train.py
+!/HadISD_sfcwindmax_cv_evaluate.py
+!/analysis/
+!/analysis/*.py

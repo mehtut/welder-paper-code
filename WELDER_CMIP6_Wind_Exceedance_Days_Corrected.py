@@ -146,6 +146,10 @@ def main():
 		out_dir = '/pscratch/sd/e/ebercosh/WELDER2/corrected_windspeeds_max'
 	else:
 		out_dir = '/pscratch/sd/e/ebercosh/WELDER2/corrected_windspeeds'
+	# Optional: read from / write to a separate rerun directory (set WELDER_RERUN_DIR) instead of the original outputs.
+	if os.environ.get('WELDER_RERUN_DIR'):
+		out_dir = os.path.join(os.environ['WELDER_RERUN_DIR'], 'corrected_windspeeds_max' if mode == 'max' else 'corrected_windspeeds')
+		print(f"WELDER_RERUN_DIR set: using {out_dir}")
 	os.makedirs(out_dir, exist_ok=True)
 
 	# threshold values

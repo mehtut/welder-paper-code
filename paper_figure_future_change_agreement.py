@@ -1,7 +1,7 @@
 """
 paper_figure_future_change_agreement.py
 
-Per Chris's review comment: to what extent do the 9 CMIP6 models agree on the
+To what extent do the 9 CMIP6 models agree on the
 sign of the future change (2050 minus historical) in bias-corrected daily
 maximum wind speed exceedance days (25 mph threshold, 50th percentile)?
 
@@ -9,8 +9,7 @@ For each of the 3 emissions scenarios, each model's own ensemble-mean change
 is regridded to the common 1x1 deg grid (same regridding approach as
 WELDER_wind_multimodel_mean.py, done per-model here instead of averaged away)
 and its sign recorded. Shading shows the multi-model-mean change; hatching
-marks grid cells where at least 6 of 9 models (2/3, Emily/Chris's agreed
-threshold, 2026-08-27) agree on the sign of the change.
+marks grid cells where at least 6 of 9 models (2/3) agree on the sign of the change.
 
 CanESM5 excluded (~2.8x2.8 deg, too coarse), matching every other multi-model
 figure in the paper. Both 2004 (historical) and 2050 (future) fall well
@@ -45,7 +44,7 @@ THRESHOLD_MPH = 25
 PERCENTILE = 50
 HISTORICAL_YEAR = 2004
 FUTURE_YEAR = 2050
-AGREEMENT_THRESHOLD = 6  # of 9 models (2/3), Emily/Chris agreed 2026-08-27
+AGREEMENT_THRESHOLD = 6  # of 9 models (2/3)
 
 EXCLUDE_MODELS = {'CanESM5'}
 

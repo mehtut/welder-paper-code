@@ -11,8 +11,7 @@ Four-panel CONUS map (2x2): (a) historical, (b) ssp245, (c) ssp370,
 across time periods/scenarios.
 
 The historical panel is sourced from the ssp370 multi-model-mean files, same
-convention as Fig. 5's historical row (see paper_figure_4_3_max_vs_avg.py) --
-added per Chris/Mark's review comment on Fig. 5, extended to Fig. 4, 2026-08-27.
+convention as Fig. 5's historical row (see paper_figure_4_3_max_vs_avg.py).
 """
 
 import os

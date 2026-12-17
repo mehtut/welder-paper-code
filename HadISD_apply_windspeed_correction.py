@@ -195,7 +195,7 @@ def check_ensemble_intersection(uas_file_dic, vas_file_dic):
 # check to see if a model, ensemble, and experiment are in the warming level dic (from the yml file).
 # If the model, ensemble, and experiment are in the dic, then set in_warming_dic to True. Return in_warming_dic.
 def check_in_warming_dic(model, ensemble, experiment, warming_level, warming_levels_dic):
-	if warming_level == "historical":
+	if warming_level == "historical" or warming_level.startswith("calendar_"):  # calendar_YYYY_YYYY = direct calendar window, not in the YAML
 		return True
 	in_warming_dic = False
 	# loop through the warming level dic for the passed warming level (e.g. warming_level_15)
@@ -212,7 +212,10 @@ def get_start_end_years(warming_levels_dic, warming_level, model, experiment, en
 	if warming_level == "historical":
 		start_year = 1994
 		end_year = 2014
-		return start_year, end_year 
+		return start_year, end_year
+	if warming_level.startswith("calendar_"):  # e.g. calendar_2041_2060 -> (2041, 2060), a direct calendar window
+		_, y0, y1 = warming_level.split("_")
+		return int(y0), int(y1)
 
 	for dic in warming_levels_dic[warming_level]:
 		if dic['model'] == model and dic['ensemble'] == ensemble and dic['exp'] == experiment:
@@ -411,8 +414,9 @@ def average_hadisd_stations(windspeed_list, start_year, end_year):
 	print(f"start time = {updated_start_year}-{updated_start_month}-{updated_start_day}")
 	print(f"end time = {updated_end_year}-{updated_end_month}-{updated_end_day}")
 
-	# return unmasked numpy array, and the updated start and end years, months, and days
-	return windspeed_station_avg.data, updated_start_year, updated_end_year, updated_start_month, updated_end_month, updated_start_day, updated_end_day 
+	# return numpy array with days where every station is missing set to NaN, and the updated start and end years, months, and days.
+	# NOTE: do NOT return windspeed_station_avg.data here (it is 0.0, not NaN, where all stations are masked). Fixed 2026-11-18.
+	return np.ma.filled(windspeed_station_avg, np.nan), updated_start_year, updated_end_year, updated_start_month, updated_end_month, updated_start_day, updated_end_day 
 	
 
 
@@ -442,12 +446,22 @@ def main():
 	print(f"Obs mode: {mode}")
 
 	warming_levels = ["historical", "warming_level_15", "warming_level_20", "warming_level_30", "warming_level_40"]
+	# Optional: apply only one direct calendar window (e.g. WELDER_EXTRA_WINDOW=calendar_2041_2060) instead of the warming-level windows.
+	if os.environ.get('WELDER_EXTRA_WINDOW'):
+		warming_levels = [os.environ['WELDER_EXTRA_WINDOW']]
+		print(f"WELDER_EXTRA_WINDOW set: applying only {warming_levels}")
 	# warming_level = "warming_level_15" # "warming_level_10" "warming_level_15" "warming_level_20" "warming_level_30" "warming_level_40"
 
 	if mode == 'max':
 		out_dir = '/pscratch/sd/e/ebercosh/WELDER2/corrected_windspeeds_max'
 	else:
 		out_dir = '/pscratch/sd/e/ebercosh/WELDER2/corrected_windspeeds'
+	# Optional: write to (and read mapping factors from) a separate rerun directory instead of the original outputs.
+	# Set WELDER_RERUN_DIR=/pscratch/sd/e/ebercosh/WELDER2/rerun_2026-11 to use it.
+	rerun_dir = os.environ.get('WELDER_RERUN_DIR')
+	if rerun_dir:
+		out_dir = os.path.join(rerun_dir, 'corrected_windspeeds_max' if mode == 'max' else 'corrected_windspeeds')
+		print(f"WELDER_RERUN_DIR set: output -> {out_dir}")
 	os.makedirs(out_dir, exist_ok=True)
 
 	# Perlmutter shared CMIP6 directories
@@ -552,6 +566,8 @@ def main():
 				continue
 			pkl_suffix = '_max' if mode == 'max' else ''
 			pkl_path = f'mapping_factors_multiplicative_filled_{model}_{ensemble}{pkl_suffix}.pkl'
+			if rerun_dir:
+				pkl_path = os.path.join(rerun_dir, 'mapping_factors', pkl_path)
 			if not os.path.exists(pkl_path):
 				print(f"No filled mapping factors found for {model} {ensemble}, skipping.")
 				continue
@@ -591,6 +607,8 @@ def main():
 							continue
 						
 						# calculate model windspeed
+						if uas.time.size != vas.time.size:  # xarray would silently drop the years missing from one component
+							raise RuntimeError(f"{model} {ensemble} {experiment} {warming_level}: uas has {uas.time.size} days but vas has {vas.time.size} (a year is missing from one component)")
 						windspeed_model = np.sqrt(np.square(uas)+np.square(vas)) # units m/s
 						print("model windspeed shape =", windspeed_model.shape) # order is time (days), lat, lon
 

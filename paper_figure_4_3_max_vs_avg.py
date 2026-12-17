@@ -25,8 +25,7 @@ slightly (<1%) depending on which experiment's file it's read from -- driven
 by how many ensemble members per model happen to be available in that
 experiment's file, not by any real difference in historical wind speed.
 ssp370 has the most ensemble members per model on average, so it gives the
-most-averaged (best-sampled) historical estimate. Historical row added per
-Chris/Mark's review comment on Fig. 5, 2026-08-25.
+most-averaged (best-sampled) historical estimate.
 """
 
 import os

@@ -368,8 +368,10 @@ def average_hadisd_stations(windspeed_list, start_year, end_year):
 	print(f"start time = {updated_start_year}-{updated_start_month}-{updated_start_day}")
 	print(f"end time = {updated_end_year}-{updated_end_month}-{updated_end_day}")
 
-	# return unmasked numpy array, and the updated start and end years, months, and days
-	return windspeed_station_avg.data, updated_start_year, updated_end_year, updated_start_month, updated_end_month, updated_start_day, updated_end_day 
+	# return numpy array with days where every station is missing set to NaN, and the updated start and end years, months, and days.
+	# NOTE: do NOT return windspeed_station_avg.data here. For days where all stations are masked, the underlying .data value is 0.0
+	# (not NaN), which would silently enter the quantile mapping training as calm-wind (0 m/s) observations. Fixed 2026-11-18.
+	return np.ma.filled(windspeed_station_avg, np.nan), updated_start_year, updated_end_year, updated_start_month, updated_end_month, updated_start_day, updated_end_day 
 	
 
 
@@ -512,6 +514,8 @@ def main():
 							continue
 						
 						# calculate model windspeed
+						if uas.time.size != vas.time.size:  # xarray would silently drop the years missing from one component
+							raise RuntimeError(f"{model} {ensemble}: uas has {uas.time.size} days but vas has {vas.time.size} (a year is missing from one component)")
 						windspeed_model = np.sqrt(np.square(uas)+np.square(vas)) # units m/s
 						print("model windspeed shape =", windspeed_model.shape) # order is time (days), lat, lon
 						print(windspeed_model.time)
